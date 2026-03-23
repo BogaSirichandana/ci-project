@@ -1,10 +1,7 @@
-const request=require("supertest");
-const app=require("../index");
-describe("GET /",()=>{
+const app = require("../index");
+const request = require("supertest");
 
-    it("should return Hello API!",async()=>{
-        const res=await request(app).get("/");
-        expect(res.statusCode).toEqual(200);
-       
-    });
+test("GET / should return Hello API!", async () => {
+  const res = await request(app).get("/");
+  expect(res.text).toBe("Hello API!");
 });
